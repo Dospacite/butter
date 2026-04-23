@@ -1,0 +1,18 @@
+[package]
+name = "butter-device-service"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+base64.workspace = true
+butter-shared.workspace = true
+parking_lot.workspace = true
+tokio.workspace = true
+url.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,61 @@
+[workspace]
+members = [
+  "apps/desktop/src-tauri",
+  "crates/chat-service",
+  "crates/device-service",
+  "crates/editor-service",
+  "crates/flutter-service",
+  "crates/inspector-service",
+  "crates/mcp-runtime-server",
+  "crates/persistence-service",
+  "crates/shared",
+]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "MIT"
+publish = false
+
+[workspace.dependencies]
+anyhow = "1"
+async-trait = "0.1"
+axum = "0.8"
+base64 = "0.22"
+butter-chat-service = { path = "crates/chat-service" }
+butter-device-service = { path = "crates/device-service" }
+butter-editor-service = { path = "crates/editor-service" }
+butter-flutter-service = { path = "crates/flutter-service" }
+butter-inspector-service = { path = "crates/inspector-service" }
+butter-mcp-runtime-server = { path = "crates/mcp-runtime-server" }
+butter-persistence-service = { path = "crates/persistence-service" }
+butter-shared = { path = "crates/shared" }
+futures-util = "0.3"
+parking_lot = "0.12"
+rmcp = { version = "1.5.0", features = ["server", "schemars", "transport-streamable-http-server", "transport-streamable-http-server-session"] }
+schemars = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rfd = "0.15"
+tauri = { version = "2", features = [] }
+tauri-build = "2"
+thiserror = "2"
+tokio = { version = "1", features = ["fs", "io-util", "macros", "net", "process", "rt-multi-thread", "sync", "time"] }
+tokio-tungstenite = { version = "0.28", features = ["rustls-tls-webpki-roots"] }
+tokio-util = "0.7"
+tracing = "0.1"
+url = "2"
+uuid = { version = "1", features = ["v4", "serde"] }
+walkdir = "2"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+dbg_macro = "warn"
+expect_used = "warn"
+panic = "warn"
+todo = "warn"
+unwrap_used = "warn"

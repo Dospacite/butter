@@ -1,0 +1,33 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Butter",
+  "version": "0.1.0",
+  "identifier": "dev.butter.ide",
+  "build": {
+    "beforeDevCommand": "bash -lc 'ROOT=$(git rev-parse --show-toplevel 2>/dev/null || pwd); bash \"$ROOT/apps/desktop/scripts/dev-frontend.sh\"'",
+    "beforeBuildCommand": "bash -lc 'ROOT=$(git rev-parse --show-toplevel 2>/dev/null || pwd); bash \"$ROOT/apps/desktop/scripts/build-frontend.sh\"'",
+    "devUrl": "http://localhost:1420",
+    "frontendDist": "../../../frontend/dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Butter",
+        "decorations": false,
+        "width": 1500,
+        "height": 920,
+        "minWidth": 1180,
+        "minHeight": 740
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": ["icons/icon.png"]
+  }
+}

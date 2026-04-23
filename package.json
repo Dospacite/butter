@@ -1,0 +1,11 @@
+{
+  "name": "butter-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "npm run dev --prefix apps/desktop",
+    "build": "npm run build --prefix frontend && cargo build --workspace",
+    "typecheck": "npm run typecheck --prefix frontend",
+    "tauri": "npm run tauri --prefix apps/desktop"
+  }
+}

@@ -1,0 +1,8 @@
+/target
+/.flatpak-builder
+/build-dir
+/.direnv
+node_modules
+frontend/dist
+apps/desktop/src-tauri/gen
+*.log
